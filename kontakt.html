@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self' 'unsafe-inline'; script-src 'self'; img-src 'self'; font-src 'self'; connect-src https://afqlraopvkysqmqzioyv.supabase.co; base-uri 'none'; form-action 'none'">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Kontakt – SmartMemory</title>
+  <meta name="description" content="Schreib an SmartMemory, per Formular oder E-Mail.">
+  <link rel="canonical" href="https://smartmemory.app/kontakt.html">
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/styles.css">
+  <script src="/kontakt.js" defer></script>
+</head>
+<body>
+  <main class="breite text">
+    <a href="/" aria-label="Smart Memory, zur Startseite"><picture><source srcset="/assets/logo-gestapelt-hell-auf-dunkel.svg" media="(prefers-color-scheme: dark)"><img src="/assets/logo-gestapelt-farbe.svg" alt="" width="220" height="133"></picture></a>
+    <h1>Kontakt</h1>
+    <p>Schreib uns hier oder an <a href="mailto:contact@smartmemory.app">contact@smartmemory.app</a>.</p>
+
+    <form id="kontakt" class="formular" novalidate hidden>
+      <label for="name">Name (freiwillig)</label>
+      <input id="name" name="name" autocomplete="name" maxlength="100">
+
+      <label for="email">Deine E-Mail-Adresse</label>
+      <input id="email" name="email" type="email" autocomplete="email" maxlength="254" required>
+
+      <label for="message">Nachricht</label>
+      <textarea id="message" name="message" rows="7" minlength="10" maxlength="4000" required></textarea>
+
+      <div class="honig" aria-hidden="true">
+        <label for="website">Bitte leer lassen</label>
+        <input id="website" name="website" tabindex="-1" autocomplete="off">
+      </div>
+
+      <p class="hinweis">Deine Angaben verwenden wir nur, um zu antworten. Mehr dazu in der <a href="/datenschutz.html#kontakt">Datenschutzerklärung</a>.</p>
+      <button type="submit">Nachricht senden</button>
+      <p id="meldung" class="meldung" role="status"></p>
+    </form>
+    <noscript><p>Das Formular braucht JavaScript. Schreib uns bitte per E-Mail.</p></noscript>
+
+    <p class="rechtliches"><a href="/impressum.html">Impressum</a> <a href="/datenschutz.html">Datenschutz</a></p>
+  </main>
+</body>
+</html>

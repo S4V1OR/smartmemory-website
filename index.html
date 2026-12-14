@@ -2,171 +2,191 @@
 <html lang="de">
 <head>
   <meta charset="utf-8">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self' 'unsafe-inline'; script-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self' 'unsafe-inline'; script-src 'self'; img-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'">
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>SmartMemory – Dein zweites Gedächtnis</title>
-  <meta name="description" content="Links, Fotos, Videos und Notizen in Sekunden festhalten. Die KI sortiert, du findest es mit eigenen Worten wieder. In Entwicklung.">
+  <title>SmartMemory – remember everything</title>
+  <meta name="description" content="Dein zweites Gedächtnis: Links, Fotos, Videos und Notizen speichern, die KI sortiert, du fragst einfach. In Entwicklung.">
   <link rel="canonical" href="https://smartmemory.app/">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://smartmemory.app/">
-  <meta property="og:title" content="SmartMemory – Dein zweites Gedächtnis">
-  <meta property="og:description" content="Merken, ohne zu sortieren. Wiederfinden mit eigenen Worten.">
+  <meta property="og:title" content="SmartMemory – remember everything">
+  <meta property="og:description" content="Speichern. Vergessen. Wiederfinden.">
   <meta property="og:locale" content="de_DE">
-  <meta property="og:image" content="https://smartmemory.app/assets/apple-touch-icon-180.png">
-  <meta name="theme-color" content="#F2F4F5" media="(prefers-color-scheme: light)">
-  <meta name="theme-color" content="#0A1012" media="(prefers-color-scheme: dark)">
+  <meta property="og:image" content="https://smartmemory.app/assets/og.png">
+  <meta name="theme-color" content="#120F24">
   <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
   <link rel="icon" href="/assets/favicon-32.png" sizes="32x32">
   <link rel="apple-touch-icon" href="/assets/apple-touch-icon-180.png">
+  <link rel="preload" href="/assets/fonts/Poppins-SemiBold.ttf" as="font" type="font/ttf" crossorigin>
   <link rel="stylesheet" href="/styles.css">
   <script src="/app.js" defer></script>
 </head>
 <body>
   <a class="skip" href="#inhalt">Zum Inhalt</a>
 
-  <header class="kopf">
-    <div class="breite kopf-zeile">
-      <a class="marke" href="/">
-        <picture>
-          <source srcset="/assets/zeichen-hell-auf-dunkel.svg" media="(prefers-color-scheme: dark)">
-          <img src="/assets/zeichen-farbe.svg" alt="" width="34" height="31">
-        </picture>
-        <span>SmartMemory</span>
+  <div class="nacht">
+    <header class="breite kopf">
+      <a class="marke" href="/" aria-label="Smart Memory, Startseite">
+        <img src="/assets/zeichen-farbe.svg" alt="" width="40" height="36">
+        <img class="marke-name" src="/assets/name-hell.svg" alt="" width="171" height="16">
       </a>
       <nav aria-label="Seite">
         <a href="#teilen">So geht's</a>
         <a href="#privat">Deine Daten</a>
       </nav>
+    </header>
+
+    <main id="inhalt">
+      <section class="breite auftakt">
+        <div class="auftakt-text">
+          <h1><span>Speichern.</span> <span>Vergessen.</span> <span>Wiederfinden.</span></h1>
+          <p class="vorspann">Dein zweites Gedächtnis: Die KI sortiert, du fragst einfach.</p>
+          <div class="suche">
+            <p class="suche-titel" id="suche-titel">Frag es etwas</p>
+            <div class="fragen" role="group" aria-labelledby="suche-titel">
+              <button type="button" data-treffer="rezept" aria-pressed="true">das Essen mit den Kichererbsen</button>
+              <button type="button" data-treffer="vertrag" aria-pressed="false">wann läuft die Versicherung aus?</button>
+              <button type="button" data-treffer="buch" aria-pressed="false">das Buch, das Jana empfohlen hat</button>
+            </div>
+          </div>
+          <p class="stand">Noch in Entwicklung.</p>
+        </div>
+
+        <div class="hirn" data-aktiv="rezept">
+          <svg class="netz" viewBox="0 0 760 700" aria-hidden="true" focusable="false">
+            <defs>
+              <linearGradient id="v" gradientUnits="userSpaceOnUse" x1="0" y1="18.9" x2="0" y2="683.3">
+                <stop offset="0.04" stop-color="#D93FFC"/><stop offset="0.32" stop-color="#A343FC"/><stop offset="0.68" stop-color="#5F4BF7"/><stop offset="0.96" stop-color="#364BFA"/>
+              </linearGradient>
+            </defs>
+            <g class="kanten">
+              <line pathLength="1" data-in="rezept" x1="88.4" y1="233.4" x2="222.6" y2="107.6"/>
+              <line pathLength="1" data-in="rezept" x1="222.6" y1="107.6" x2="374" y2="232.9"/>
+              <line pathLength="1" data-in="vertrag" x1="374" y1="232.9" x2="478.9" y2="70.8"/>
+              <line pathLength="1" data-in="vertrag" x1="478.9" y1="70.8" x2="535.8" y2="283.8"/>
+              <line pathLength="1" data-in="vertrag" x1="535.8" y1="283.8" x2="693.2" y2="301.5"/>
+              <line pathLength="1" x1="693.2" y1="301.5" x2="636.9" y2="132.8"/>
+              <line pathLength="1" data-in="rezept buch" x1="374" y1="232.9" x2="241.9" y2="382.8"/>
+              <line pathLength="1" data-in="buch" x1="241.9" y1="382.8" x2="420.3" y2="474.4"/>
+              <line pathLength="1" data-in="buch" x1="420.3" y1="474.4" x2="619.7" y2="458.9"/>
+              <line pathLength="1" data-in="buch" x1="619.7" y1="458.9" x2="519.7" y2="630.3"/>
+            </g>
+            <g class="knoten">
+              <circle data-in="rezept" cx="88.4" cy="233.4" r="72"/>
+              <circle data-in="rezept" cx="222.6" cy="107.6" r="43.8"/>
+              <circle data-in="vertrag" cx="478.9" cy="70.8" r="51.9"/>
+              <circle data-in="rezept vertrag buch" cx="374" cy="232.9" r="61"/>
+              <circle cx="636.9" cy="132.8" r="31"/>
+              <circle data-in="vertrag" cx="535.8" cy="283.8" r="40"/>
+              <circle data-in="vertrag" cx="693.2" cy="301.5" r="52"/>
+              <circle data-in="rezept buch" cx="241.9" cy="382.8" r="51.9"/>
+              <circle data-in="buch" cx="420.3" cy="474.4" r="52"/>
+              <circle data-in="buch" cx="619.7" cy="458.9" r="61"/>
+              <circle data-in="buch" cx="519.7" cy="630.3" r="53"/>
+            </g>
+            <g class="punkte">
+              <circle cx="355" cy="94.1" r="21"/><circle cx="567.7" cy="106" r="12"/><circle cx="472.3" cy="185.7" r="12"/><circle cx="239.2" cy="249.5" r="22"/><circle cx="592.5" cy="214.3" r="21"/><circle cx="128" cy="356.5" r="18"/><circle cx="390.6" cy="354.6" r="21"/><circle cx="506.2" cy="381.5" r="21.2"/><circle cx="620.3" cy="359.3" r="12"/><circle cx="516.4" cy="527.6" r="11.9"/>
+            </g>
+            <circle class="ziel" data-ziel="rezept" cx="241.9" cy="382.8" r="76"/>
+            <circle class="ziel" data-ziel="vertrag" cx="693.2" cy="301.5" r="64"/>
+            <circle class="ziel" data-ziel="buch" cx="519.7" cy="630.3" r="66"/>
+          </svg>
+
+          <div class="funde" aria-live="polite">
+            <article class="fund" data-id="rezept">
+              <h2>Ofengemüse mit Kichererbsen und Zitrone</h2>
+              <p>Instagram-Video, 25 Minuten bei 200 Grad.</p>
+              <p class="herkunft">Gespeichert am 3. September. Beispiel.</p>
+            </article>
+            <article class="fund" data-id="vertrag">
+              <h2>Hausratversicherung, Vertragsunterlagen</h2>
+              <p>Gescannter Brief. Läuft am 31. März aus.</p>
+              <p class="herkunft">Erinnerung am 1. Dezember. Beispiel.</p>
+            </article>
+            <article class="fund" data-id="buch">
+              <h2>„Lies das mal“, Buchtipp von Jana</h2>
+              <p>Screenshot aus einem Chat, Roman für den Urlaub.</p>
+              <p class="herkunft">Gespeichert am 12. Juli. Beispiel.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <section class="hell abschnitt" id="teilen">
+    <div class="breite">
+      <h2>Einmal teilen. Fertig abgelegt.</h2>
+      <p class="anriss">Aus Instagram, Safari, Fotos oder einem Chat.</p>
+      <div class="wandel">
+        <figure class="roh">
+          <p class="adresse">youtube.com/watch?v=…</p>
+          <p class="notiz">„fürs Wochenende“</p>
+          <figcaption>Das schickst du.</figcaption>
+        </figure>
+        <figure class="fertig">
+          <div class="blatt">
+            <h3>Fahrrad-Kette wechseln in zehn Minuten</h3>
+            <p>Anleitung mit Kettennieter. Vorher die Länge an der alten Kette abzählen.</p>
+            <p class="schlagworte"><span>#Fahrrad</span> <span>#Reparatur</span></p>
+          </div>
+          <figcaption>Das findest du: Titel, Zusammenfassung, Schlagwörter.</figcaption>
+        </figure>
+      </div>
     </div>
-  </header>
+  </section>
 
-  <main id="inhalt">
-    <section class="breite auftakt">
-      <div class="auftakt-text">
-        <h1>Merken, ohne zu sortieren. Wiederfinden mit eigenen Worten.</h1>
-        <p class="vorspann">SmartMemory ist dein zweites Gedächtnis. Du schickst Links, Fotos, Videos und Gedanken hinein, die KI ordnet sie ein.</p>
-        <p class="stand">SmartMemory entsteht gerade und ist noch nicht verfügbar.</p>
+  <section class="getoent abschnitt">
+    <div class="breite">
+      <h2>Frag, wie du sprichst.</h2>
+      <p class="gestellt">„Was wollte ich am Fahrrad noch machen?“</p>
+      <div class="antwort">
+        <p>Die Kette wechseln. Dazu hast du am 14. Oktober eine Anleitung gespeichert.</p>
+        <p class="quelle">Quelle: Fahrrad-Kette wechseln in zehn Minuten (Beispiel)</p>
       </div>
+    </div>
+  </section>
 
-      <div class="kasten" id="kasten">
-        <p class="kasten-titel" id="kasten-titel">Probier es: Wonach suchst du?</p>
-        <div class="fragen" role="group" aria-labelledby="kasten-titel">
-          <button type="button" data-karte="rezept" aria-pressed="true">das Essen mit den Kichererbsen</button>
-          <button type="button" data-karte="vertrag" aria-pressed="false">wann läuft die Versicherung aus?</button>
-          <button type="button" data-karte="buch" aria-pressed="false">Buch, das Jana empfohlen hat</button>
-        </div>
-
-        <div class="stapel" aria-live="polite">
-          <article class="karte treffer" data-id="rezept" style="view-transition-name: rezept">
-            <h2>Ofengemüse mit Kichererbsen und Zitrone</h2>
-            <div class="karte-mehr">
-              <p>Video aus Instagram. 25 Minuten im Ofen bei 200 Grad, Dressing aus Tahin und Zitrone.</p>
-              <p class="schlagworte"><span class="sammlung">#Kochen</span> <span>#Ofen</span> <span>#vegetarisch</span></p>
-              <p class="datum">Reel, gespeichert am 3. September</p>
-            </div>
-          </article>
-          <article class="karte" data-id="vertrag" style="view-transition-name: vertrag">
-            <h2>Hausratversicherung, Vertragsunterlagen</h2>
-            <div class="karte-mehr">
-              <p>Gescannter Brief. Läuft am 31. März aus, Kündigung drei Monate vorher.</p>
-              <p class="schlagworte"><span class="sammlung">#Wohnung</span> <span>#Versicherung</span></p>
-              <p class="datum">Scan, Erinnerung am 1. Dezember</p>
-            </div>
-          </article>
-          <article class="karte" data-id="buch" style="view-transition-name: buch">
-            <h2>„Lies das mal“ – Buchtipp von Jana</h2>
-            <div class="karte-mehr">
-              <p>Screenshot eines Chats. Ein Roman über eine Leuchtturmwärterin, für den Urlaub.</p>
-              <p class="schlagworte"><span class="sammlung">#Bücher</span> <span>#Urlaub</span></p>
-              <p class="datum">Screenshot, gespeichert am 12. Juli</p>
-            </div>
-          </article>
-        </div>
-        <p class="hinweis">Beispieldaten</p>
-      </div>
-    </section>
-
-    <section class="band" id="teilen">
-      <div class="breite">
-        <h2>Ein Fingertipp im Teilen-Menü genügt</h2>
-        <p class="band-vorspann">Du bist in Instagram, Safari, den Fotos oder einem Chat. Teilen, SmartMemory, fertig. Den Rest erledigt die Aufbereitung im Hintergrund.</p>
-        <div class="wandel">
-          <figure>
-            <div class="zettel roh">
-              <p class="adresse">https://www.youtube.com/watch?v=…</p>
-              <p>Notiz: <em>fürs Wochenende</em></p>
-            </div>
-            <figcaption>Das speicherst du.</figcaption>
-          </figure>
-          <span class="pfeil" aria-hidden="true">
-            <svg viewBox="0 0 48 24" width="48" height="24"><path d="M2 12h42M34 3l10 9-10 9" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
-          </span>
-          <figure>
-            <div class="zettel fertig">
-              <h3>Fahrrad-Kette wechseln in zehn Minuten</h3>
-              <p>Anleitung mit Kettennieter. Vorher die Länge an der alten Kette abzählen.</p>
-              <p class="schlagworte"><span class="sammlung">#Fahrrad</span> <span>#Reparatur</span></p>
-            </div>
-            <figcaption>Das findest du später: Titel, Zusammenfassung, Schlagwörter, Sammlung.</figcaption>
-          </figure>
-        </div>
-      </div>
-    </section>
-
-    <section class="breite abschnitt zwei">
-      <div>
-        <h2>Frag deine eigenen Notizen</h2>
-        <p>Die Suche versteht, was du meinst, auch wenn das Wort nirgends steht. Auf eine Frage bekommst du eine Antwort mit den Erinnerungen, aus denen sie stammt. So kannst du sie nachprüfen.</p>
-      </div>
-      <div class="gespraech">
-        <p class="frage">Was wollte ich am Fahrrad noch machen?</p>
-        <div class="antwort">
-          <p>Die Kette wechseln. Du hast dir dazu am 14. Oktober eine Anleitung gespeichert, mit dem Hinweis „fürs Wochenende“.</p>
-          <p class="quelle">Quelle: Fahrrad-Kette wechseln in zehn Minuten</p>
-        </div>
-        <p class="hinweis">Beispieldaten</p>
-      </div>
-    </section>
-
-    <section class="breite abschnitt">
-      <h2>Alles, was du dir merken willst</h2>
+  <section class="hell abschnitt">
+    <div class="breite">
+      <h2>Alles passt hinein.</h2>
       <dl class="arten">
-        <div><dt>Links und Webseiten</dt><dd>Der Text der Seite wird gelesen und durchsuchbar.</dd></div>
-        <div><dt>YouTube, Instagram, TikTok</dt><dd>Auf Wunsch mit Transkript, damit auch Gesprochenes auffindbar ist.</dd></div>
-        <div><dt>Fotos und Screenshots</dt><dd>Text im Bild wird erkannt, Aufnahmedatum und Ort bleiben auf Wunsch erhalten.</dd></div>
-        <div><dt>Dokumente und Scans</dt><dd>PDF, Word und Text. Papier scannst du direkt mit der Kamera.</dd></div>
-        <div><dt>Gedanken und Listen</dt><dd>Notizen mit Überschriften, Abhaklisten und Links.</dd></div>
-        <div><dt>Termine</dt><dd>„Erinnern am …“ und „Läuft ab am …“ für alles, was nicht liegen bleiben darf.</dd></div>
+        <div><dt>Links</dt><dd>Der Text der Seite wird durchsuchbar.</dd></div>
+        <div><dt>Videos</dt><dd>YouTube, Instagram, TikTok, auf Wunsch mit Transkript.</dd></div>
+        <div><dt>Fotos</dt><dd>Text in Bildern und Screenshots wird erkannt.</dd></div>
+        <div><dt>Dokumente</dt><dd>PDF, Word, Text und Scans.</dd></div>
+        <div><dt>Notizen</dt><dd>Mit Überschriften und Abhaklisten.</dd></div>
+        <div><dt>Termine</dt><dd>Erinnern und Ablaufen mit Datum.</dd></div>
       </dl>
-    </section>
+    </div>
+  </section>
 
-    <section class="breite abschnitt zwei" id="privat">
-      <div>
-        <h2>Persönliches bleibt in der EU</h2>
-        <p>Ein Gedächtnis ist nur etwas wert, wenn du ihm vertrauen kannst.</p>
-      </div>
-      <ul class="zusagen">
-        <li>Deine Erinnerungen und Dateien liegen in Frankfurt.</li>
-        <li>Die KI, die deine Inhalte liest, arbeitet in der EU. Mit deinen Inhalten wird kein Modell trainiert.</li>
-        <li>Bei Videos geht für das Transkript nur die öffentliche Adresse an einen Dienst in Berlin.</li>
-        <li>Du kannst alles als Datei exportieren, sichern und dein Konto samt Daten löschen.</li>
+  <section class="getoent abschnitt" id="privat">
+    <div class="breite privat">
+      <h2>Deins bleibt in der EU.</h2>
+      <ul>
+        <li>Erinnerungen und Dateien liegen in Frankfurt.</li>
+        <li>Die KI arbeitet in der EU und trainiert nicht mit deinen Inhalten.</li>
+        <li>Für Video-Transkripte geht nur die öffentliche Adresse an einen Dienst in Berlin.</li>
+        <li>Du kannst alles exportieren, sichern und dein Konto samt Daten löschen.</li>
       </ul>
-    </section>
+    </div>
+  </section>
 
-    <section class="schluss">
-      <div class="breite">
-        <img src="/assets/zeichen-weiss.svg" alt="" width="72" height="66">
-        <h2>Noch wird daran gebaut</h2>
-        <p>Zum Anfangen ist eine kostenlose Stufe geplant. Einen Starttermin gibt es noch nicht.</p>
-      </div>
-    </section>
-  </main>
+  <section class="nacht schluss">
+    <div class="breite">
+      <img src="/assets/logo-gestapelt-hell-auf-dunkel.svg" alt="Smart Memory, remember everything" width="420" height="253">
+      <h2>Noch in Arbeit.</h2>
+      <p>Zum Anfangen ist eine kostenlose Stufe geplant.</p>
+    </div>
+  </section>
 
-  <footer class="fuss">
+  <footer class="nacht fuss">
     <div class="breite fuss-zeile">
-      <span>© 2026 SmartMemory</span>
+      <span>© 2026 Smart Memory</span>
       <nav aria-label="Rechtliches">
+        <a href="/kontakt.html">Kontakt</a>
         <a href="/impressum.html">Impressum</a>
         <a href="/datenschutz.html">Datenschutz</a>
       </nav>
