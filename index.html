@@ -13,178 +13,263 @@
   <meta property="og:title" content="SmartMemory – remember everything">
   <meta property="og:description" content="Speichern. Vergessen. Wiederfinden.">
   <meta property="og:locale" content="de_DE">
-  <meta property="og:image" content="https://smartmemory.app/assets/og.png">
-  <meta name="theme-color" content="#120F24">
-  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
-  <link rel="icon" href="/assets/favicon-32.png" sizes="32x32">
-  <link rel="apple-touch-icon" href="/assets/apple-touch-icon-180.png">
+  <meta property="og:image" content="https://smartmemory.app/assets/bilder/netz.jpg">
+  <meta name="theme-color" content="#F2F4F5">
+  <meta name="color-scheme" content="light">
+  <link rel="icon" href="/assets/favicon-petrol.svg" type="image/svg+xml">
+  <link rel="icon" href="/assets/favicon-petrol-32.png" sizes="32x32">
+  <link rel="apple-touch-icon" href="/assets/apple-touch-icon-petrol.png">
   <link rel="preload" href="/assets/fonts/Poppins-SemiBold.ttf" as="font" type="font/ttf" crossorigin>
-  <link rel="stylesheet" href="/styles.css">
+  <link rel="stylesheet" href="/start.css">
   <script src="/app.js" defer></script>
 </head>
 <body>
   <a class="skip" href="#inhalt">Zum Inhalt</a>
 
-  <div class="nacht">
-    <header class="breite kopf">
+  <!-- Symbole der nachgebauten App-Ansichten -->
+  <svg class="sprite" aria-hidden="true" focusable="false">
+    <symbol id="i-lupe" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+    <symbol id="i-stapel" viewBox="0 0 24 24"><rect x="4" y="9" width="16" height="11" rx="2.5"/><path d="M6.5 6h11M8.5 3.5h7"/></symbol>
+    <symbol id="i-frage" viewBox="0 0 24 24"><path d="M4 5.5h16v11H11l-4.5 4v-4H4z"/><path d="M9.8 9.3a2.2 2.2 0 1 1 3 2.1c-.6.3-.8.6-.8 1.2M12 14.4v.1"/></symbol>
+    <symbol id="i-rad" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M5.6 18.4l2.1-2.1M16.3 7.7l2.1-2.1"/></symbol>
+    <symbol id="i-video" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="14" rx="3"/><path d="m10 9 5 3-5 3z"/></symbol>
+    <symbol id="i-dok" viewBox="0 0 24 24"><path d="M6 3.5h8l4 4v13H6zM14 3.5v4h4M9 12h6M9 15.5h6"/></symbol>
+    <symbol id="i-foto" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="14" rx="3"/><circle cx="9" cy="10" r="1.6"/><path d="m5 18 5-5 3 3 3-3 3.5 3.5"/></symbol>
+    <symbol id="i-link" viewBox="0 0 24 24"><path d="M10 14a4 4 0 0 0 5.7 0l3-3A4 4 0 0 0 13 5.3l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></symbol>
+    <symbol id="i-notiz" viewBox="0 0 24 24"><path d="M5 4h14v16H5zM8.5 9h7M8.5 12.5h7M8.5 16h4"/></symbol>
+    <symbol id="i-uhr" viewBox="0 0 24 24"><path d="M6 17v-6a6 6 0 0 1 12 0v6l1.5 1.5h-15zM10 21h4"/></symbol>
+    <symbol id="i-funke" viewBox="0 0 24 24"><path d="M12 3.5 14 10l6.5 2-6.5 2-2 6.5-2-6.5-6.5-2 6.5-2z"/></symbol>
+  </svg>
+
+  <header class="kopf">
+    <div class="breite kopf-zeile">
       <a class="marke" href="/" aria-label="Smart Memory, Startseite">
-        <img src="/assets/zeichen-farbe.svg" alt="" width="40" height="36">
-        <img class="marke-name" src="/assets/name-hell.svg" alt="" width="171" height="16">
+        <img src="/assets/zeichen-petrol.svg" alt="" width="40" height="36">
+        <img class="marke-name" src="/assets/name-petrol.svg" alt="" width="171" height="16">
       </a>
       <nav aria-label="Seite">
         <a href="#teilen">So geht's</a>
+        <a href="#fragen">Fragen</a>
         <a href="#privat">Deine Daten</a>
       </nav>
-    </header>
+    </div>
+  </header>
 
-    <main id="inhalt">
-      <section class="breite auftakt">
-        <div class="auftakt-text">
+  <main id="inhalt">
+    <!-- Auftakt: Netzbild, bewegte Knoten, Gerät mit schwebenden Karten -->
+    <section class="held">
+      <div class="held-bild" data-tiefe="-0.18"><img src="/assets/bilder/netz.jpg" alt="" width="1344" height="756" fetchpriority="high"></div>
+      <canvas class="staub" aria-hidden="true"></canvas>
+      <div class="breite held-raster">
+        <div class="held-text">
+          <p class="stand">Noch in Entwicklung</p>
           <h1><span>Speichern.</span> <span>Vergessen.</span> <span>Wiederfinden.</span></h1>
-          <p class="vorspann">Dein zweites Gedächtnis: Die KI sortiert, du fragst einfach.</p>
-          <div class="suche">
-            <p class="suche-titel" id="suche-titel">Frag es etwas</p>
-            <div class="fragen" role="group" aria-labelledby="suche-titel">
-              <button type="button" data-treffer="rezept" aria-pressed="true">das Essen mit den Kichererbsen</button>
-              <button type="button" data-treffer="vertrag" aria-pressed="false">wann läuft die Versicherung aus?</button>
-              <button type="button" data-treffer="buch" aria-pressed="false">das Buch, das Jana empfohlen hat</button>
+          <p class="vorspann">Dein zweites Gedächtnis: Links, Fotos, Videos und Notizen hineinwerfen. Die KI sortiert, du fragst einfach.</p>
+          <p class="knoepfe">
+            <a class="knopf" href="#teilen">So geht's</a>
+            <a class="knopf knopf-rand" href="/kontakt.html">Schreib uns</a>
+          </p>
+        </div>
+
+        <div class="buehne" role="img" aria-label="Beispielansicht der App: die Liste der Erinnerungen, davor einzelne Karten">
+          <div class="raum">
+            <div class="geraet">
+              <div class="schirm">
+                <div class="status"><span>9:41</span><i></i><b></b></div>
+                <div class="app-kopf"><img src="/assets/zeichen-petrol.svg" alt=""><img class="app-name" src="/assets/name-petrol.svg" alt=""></div>
+                <div class="suchfeld"><svg><use href="#i-lupe"/></svg>Suchen</div>
+                <div class="chips"><span style="--r:#C7703F">Küche</span><span style="--r:#0B5D6B">Haushalt</span><span style="--r:#7A5BA8">Unterwegs</span></div>
+                <div class="karte reiter">
+                  <p class="titel"><svg><use href="#i-video"/></svg>Kichererbsen-Curry</p>
+                  <img class="bild" src="/assets/bilder/curry.jpg" alt="">
+                  <p class="tags"><em>#Küche</em> #Abendessen</p>
+                  <p class="datum">Heute</p>
+                </div>
+                <div class="karte reiter" style="--r:#0B5D6B">
+                  <p class="titel"><svg><use href="#i-dok"/></svg>Hausratversicherung</p>
+                  <p class="kurz">Läuft am 31. März aus.</p>
+                  <p class="datum">Gestern <svg><use href="#i-uhr"/></svg></p>
+                </div>
+                <div class="karte">
+                  <p class="titel"><svg><use href="#i-foto"/></svg>Wanderweg am See</p>
+                  <img class="bild" src="/assets/bilder/wanderweg.jpg" alt="">
+                </div>
+                <span class="plus"><svg><use href="#i-plus"/></svg></span>
+                <div class="leiste"><span class="an"><svg><use href="#i-stapel"/></svg>Erinnerungen</span><span><svg><use href="#i-frage"/></svg>Fragen</span><span><svg><use href="#i-rad"/></svg>Einstellungen</span></div>
+              </div>
+            </div>
+
+            <div class="schwebe s1"><img src="/assets/bilder/wanderweg.jpg" alt=""><p>Wanderweg am See</p><small>Foto</small></div>
+            <div class="schwebe s2 reiter"><p><svg><use href="#i-link"/></svg>Kette wechseln</p><small>#Fahrrad #Reparatur</small></div>
+            <div class="schwebe s3"><p><svg><use href="#i-funke"/></svg>KI hat sortiert</p><small>Titel, Schlagwörter, Sammlung</small></div>
+            <div class="schwebe s4"><img src="/assets/bilder/buch.jpg" alt=""><p>Buchtipp von Jana</p><small>Screenshot</small></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Erfassen: Gerät bleibt stehen, die Ansicht wechselt beim Scrollen -->
+    <section class="teilen" id="teilen">
+      <div class="breite">
+        <header class="abschnitt-kopf auf">
+          <h2>Einmal teilen. Fertig abgelegt.</h2>
+          <p>Aus Instagram, Safari, Fotos oder einem Chat.</p>
+        </header>
+        <div class="ablauf" data-schritt="1">
+          <div class="halter">
+            <div class="drehpunkt" role="img" aria-label="Beispielansicht: ein Video teilen, speichern, fertig sortiert wiederfinden">
+              <div class="geraet">
+                <div class="schirm">
+                  <div class="ansicht a1">
+                    <img class="voll" src="/assets/bilder/curry.jpg" alt="">
+                    <div class="status hell"><span>9:41</span><i></i><b></b></div>
+                    <div class="teilblatt">
+                      <p class="titel">Teilen</p>
+                      <div class="apps"><span><i></i>Nachrichten</span><span><i></i>Mail</span><span class="ziel"><img src="/assets/zeichen-petrol.svg" alt="">SmartMemory</span><span><i></i>Notizen</span></div>
+                    </div>
+                  </div>
+                  <div class="ansicht a2">
+                    <div class="status"><span>9:41</span><i></i><b></b></div>
+                    <div class="app-kopf"><img src="/assets/zeichen-petrol.svg" alt=""><img class="app-name" src="/assets/name-petrol.svg" alt=""></div>
+                    <p class="unterzeile">An SmartMemory senden</p>
+                    <div class="karte absender"><img src="/assets/bilder/curry.jpg" alt=""><p><b>Video</b><br>youtube.com</p></div>
+                    <div class="karte zeile">Transkribieren <span class="schalter"></span></div>
+                    <div class="karte notizfeld">fürs Wochenende<span class="cursor"></span></div>
+                    <p class="ki"><svg><use href="#i-funke"/></svg>Die KI vergibt Titel und Schlagwörter.</p>
+                    <div class="fusszeile"><span class="haupt">Speichern</span><span><svg><use href="#i-uhr"/></svg></span></div>
+                  </div>
+                  <div class="ansicht a3">
+                    <img class="kopfbild" src="/assets/bilder/curry.jpg" alt="">
+                    <div class="status hell"><span>9:41</span><i></i><b></b></div>
+                    <div class="detail">
+                      <p class="gross">Kichererbsen-Curry mit Limette</p>
+                      <p class="link">youtube.com/watch</p>
+                      <div class="karte reiter"><p class="klein">Zusammenfassung</p><p>Kichererbsen in Tomatensauce, 25 Minuten köcheln, zum Schluss Limette und Koriander.</p></div>
+                      <p class="tags"><em>#Küche</em> #Abendessen #vegetarisch</p>
+                      <div class="karte zeile"><span class="punkt"></span>Sammlung: Küche</div>
+                    </div>
+                  </div>
+                </div>
+              </div>
             </div>
           </div>
-          <p class="stand">Noch in Entwicklung.</p>
+          <ol class="schritte">
+            <li data-s="1"><h3>Teilen antippen</h3><p>Im Teilen-Menü der App, in der du gerade bist, SmartMemory wählen. Mehr musst du nicht öffnen.</p></li>
+            <li data-s="2"><h3>Kurz bestätigen</h3><p>Eine Notiz, wenn du willst. Keine Ordner, keine Pflichtfelder.</p></li>
+            <li data-s="3"><h3>Fertig sortiert</h3><p>Titel, Zusammenfassung, Schlagwörter und Sammlung stehen schon da.</p></li>
+          </ol>
         </div>
+      </div>
+    </section>
 
-        <div class="hirn" data-aktiv="rezept">
-          <svg class="netz" viewBox="0 0 760 700" aria-hidden="true" focusable="false">
-            <defs>
-              <linearGradient id="v" gradientUnits="userSpaceOnUse" x1="0" y1="18.9" x2="0" y2="683.3">
-                <stop offset="0.04" stop-color="#D93FFC"/><stop offset="0.32" stop-color="#A343FC"/><stop offset="0.68" stop-color="#5F4BF7"/><stop offset="0.96" stop-color="#364BFA"/>
-              </linearGradient>
-            </defs>
-            <g class="kanten">
-              <line pathLength="1" data-in="rezept" x1="88.4" y1="233.4" x2="222.6" y2="107.6"/>
-              <line pathLength="1" data-in="rezept" x1="222.6" y1="107.6" x2="374" y2="232.9"/>
-              <line pathLength="1" data-in="vertrag" x1="374" y1="232.9" x2="478.9" y2="70.8"/>
-              <line pathLength="1" data-in="vertrag" x1="478.9" y1="70.8" x2="535.8" y2="283.8"/>
-              <line pathLength="1" data-in="vertrag" x1="535.8" y1="283.8" x2="693.2" y2="301.5"/>
-              <line pathLength="1" x1="693.2" y1="301.5" x2="636.9" y2="132.8"/>
-              <line pathLength="1" data-in="rezept buch" x1="374" y1="232.9" x2="241.9" y2="382.8"/>
-              <line pathLength="1" data-in="buch" x1="241.9" y1="382.8" x2="420.3" y2="474.4"/>
-              <line pathLength="1" data-in="buch" x1="420.3" y1="474.4" x2="619.7" y2="458.9"/>
-              <line pathLength="1" data-in="buch" x1="619.7" y1="458.9" x2="519.7" y2="630.3"/>
-            </g>
-            <g class="knoten">
-              <circle data-in="rezept" cx="88.4" cy="233.4" r="72"/>
-              <circle data-in="rezept" cx="222.6" cy="107.6" r="43.8"/>
-              <circle data-in="vertrag" cx="478.9" cy="70.8" r="51.9"/>
-              <circle data-in="rezept vertrag buch" cx="374" cy="232.9" r="61"/>
-              <circle cx="636.9" cy="132.8" r="31"/>
-              <circle data-in="vertrag" cx="535.8" cy="283.8" r="40"/>
-              <circle data-in="vertrag" cx="693.2" cy="301.5" r="52"/>
-              <circle data-in="rezept buch" cx="241.9" cy="382.8" r="51.9"/>
-              <circle data-in="buch" cx="420.3" cy="474.4" r="52"/>
-              <circle data-in="buch" cx="619.7" cy="458.9" r="61"/>
-              <circle data-in="buch" cx="519.7" cy="630.3" r="53"/>
-            </g>
-            <g class="punkte">
-              <circle cx="355" cy="94.1" r="21"/><circle cx="567.7" cy="106" r="12"/><circle cx="472.3" cy="185.7" r="12"/><circle cx="239.2" cy="249.5" r="22"/><circle cx="592.5" cy="214.3" r="21"/><circle cx="128" cy="356.5" r="18"/><circle cx="390.6" cy="354.6" r="21"/><circle cx="506.2" cy="381.5" r="21.2"/><circle cx="620.3" cy="359.3" r="12"/><circle cx="516.4" cy="527.6" r="11.9"/>
-            </g>
-            <circle class="ziel" data-ziel="rezept" cx="241.9" cy="382.8" r="76"/>
-            <circle class="ziel" data-ziel="vertrag" cx="693.2" cy="301.5" r="64"/>
-            <circle class="ziel" data-ziel="buch" cx="519.7" cy="630.3" r="66"/>
-          </svg>
-
-          <div class="funde" aria-live="polite">
-            <article class="fund" data-id="rezept">
-              <h2>Ofengemüse mit Kichererbsen und Zitrone</h2>
-              <p>Instagram-Video, 25 Minuten bei 200 Grad.</p>
-              <p class="herkunft">Gespeichert am 3. September. Beispiel.</p>
-            </article>
-            <article class="fund" data-id="vertrag">
-              <h2>Hausratversicherung, Vertragsunterlagen</h2>
-              <p>Gescannter Brief. Läuft am 31. März aus.</p>
-              <p class="herkunft">Erinnerung am 1. Dezember. Beispiel.</p>
-            </article>
-            <article class="fund" data-id="buch">
-              <h2>„Lies das mal“, Buchtipp von Jana</h2>
-              <p>Screenshot aus einem Chat, Roman für den Urlaub.</p>
-              <p class="herkunft">Gespeichert am 12. Juli. Beispiel.</p>
-            </article>
+    <!-- Fragen: Frage wählen, Antwort mit Quelle -->
+    <section class="fragen" id="fragen">
+      <div class="breite fragen-raster">
+        <div class="fragen-text auf">
+          <h2>Frag, wie du sprichst.</h2>
+          <p>Du brauchst weder Dateinamen noch Datum. Die Antwort nennt, aus welchem Eintrag sie stammt.</p>
+          <p class="probier" id="probier">Probier es aus</p>
+          <div class="wahl" role="group" aria-labelledby="probier">
+            <button type="button" data-f="rezept" aria-pressed="true">Was koche ich mit Kichererbsen?</button>
+            <button type="button" data-f="vertrag" aria-pressed="false">Wann läuft die Versicherung aus?</button>
+            <button type="button" data-f="buch" aria-pressed="false">Welches Buch hat Jana empfohlen?</button>
           </div>
         </div>
-      </section>
-    </main>
-  </div>
-
-  <section class="hell abschnitt" id="teilen">
-    <div class="breite">
-      <h2>Einmal teilen. Fertig abgelegt.</h2>
-      <p class="anriss">Aus Instagram, Safari, Fotos oder einem Chat.</p>
-      <div class="wandel">
-        <figure class="roh">
-          <p class="adresse">youtube.com/watch?v=…</p>
-          <p class="notiz">„fürs Wochenende“</p>
-          <figcaption>Das schickst du.</figcaption>
-        </figure>
-        <figure class="fertig">
-          <div class="blatt">
-            <h3>Fahrrad-Kette wechseln in zehn Minuten</h3>
-            <p>Anleitung mit Kettennieter. Vorher die Länge an der alten Kette abzählen.</p>
-            <p class="schlagworte"><span>#Fahrrad</span> <span>#Reparatur</span></p>
+        <div class="fragen-geraet">
+          <span class="ring r1"></span><span class="ring r2"></span><span class="ring r3"></span>
+          <div class="geraet">
+            <div class="schirm gespraech" data-f="rezept" aria-live="polite">
+              <div class="status"><span>9:41</span><i></i><b></b></div>
+              <p class="seitentitel">Fragen</p>
+              <div class="dialog" data-id="rezept">
+                <p class="blase">Was koche ich mit Kichererbsen?</p>
+                <p class="antwort">Kichererbsen-Curry mit Limette: 25 Minuten, zum Schluss Koriander darüber.</p>
+                <p class="klein">Quelle</p>
+                <div class="karte reiter beleg"><img src="/assets/bilder/curry.jpg" alt=""><p><b>Kichererbsen-Curry</b><br>Video, 3. September</p></div>
+              </div>
+              <div class="dialog" data-id="vertrag">
+                <p class="blase">Wann läuft die Versicherung aus?</p>
+                <p class="antwort">Die Hausratversicherung läuft am 31. März aus. Du hast dir eine Erinnerung für den 1. Dezember gesetzt.</p>
+                <p class="klein">Quelle</p>
+                <div class="karte reiter beleg" style="--r:#0B5D6B"><span class="symbol"><svg><use href="#i-dok"/></svg></span><p><b>Hausratversicherung</b><br>Scan, 4 Seiten</p></div>
+              </div>
+              <div class="dialog" data-id="buch">
+                <p class="blase">Welches Buch hat Jana empfohlen?</p>
+                <p class="antwort">Jana hat dir im Juli einen Roman für den Urlaub geschickt. Der Screenshot liegt unten.</p>
+                <p class="klein">Quelle</p>
+                <div class="karte beleg"><img src="/assets/bilder/buch.jpg" alt=""><p><b>Buchtipp von Jana</b><br>Screenshot, 12. Juli</p></div>
+              </div>
+              <div class="eingabe">Deine Frage<span>Fragen</span></div>
+              <div class="leiste"><span><svg><use href="#i-stapel"/></svg>Erinnerungen</span><span class="an"><svg><use href="#i-frage"/></svg>Fragen</span><span><svg><use href="#i-rad"/></svg>Einstellungen</span></div>
+            </div>
           </div>
-          <figcaption>Das findest du: Titel, Zusammenfassung, Schlagwörter.</figcaption>
-        </figure>
+        </div>
       </div>
-    </div>
-  </section>
+      <p class="breite hinweis">Beispielansicht mit erfundenen Inhalten.</p>
+    </section>
 
-  <section class="getoent abschnitt">
-    <div class="breite">
-      <h2>Frag, wie du sprichst.</h2>
-      <p class="gestellt">„Was wollte ich am Fahrrad noch machen?“</p>
-      <div class="antwort">
-        <p>Die Kette wechseln. Dazu hast du am 14. Oktober eine Anleitung gespeichert.</p>
-        <p class="quelle">Quelle: Fahrrad-Kette wechseln in zehn Minuten (Beispiel)</p>
+    <!-- Alle Arten: drehender Karten-Ring -->
+    <section class="arten" id="arten">
+      <header class="breite abschnitt-kopf auf">
+        <h2>Alles passt hinein.</h2>
+        <p>Links, Videos, Fotos, Dokumente, Notizen und Termine an einem Ort.</p>
+      </header>
+      <div class="karussell">
+        <ul class="ringbahn">
+          <li class="art reiter"><img src="/assets/bilder/wanderweg.jpg" alt="" loading="lazy" draggable="false"><h3><svg><use href="#i-foto"/></svg>Fotos</h3><p>Text in Bildern und Screenshots wird erkannt.</p></li>
+          <li class="art reiter" style="--r:#0B5D6B"><img src="/assets/bilder/curry.jpg" alt="" loading="lazy" draggable="false"><h3><svg><use href="#i-video"/></svg>Videos</h3><p>YouTube, Instagram, TikTok, auf Wunsch mit Transkript.</p></li>
+          <li class="art reiter" style="--r:#7A5BA8"><img src="/assets/bilder/buch.jpg" alt="" loading="lazy" draggable="false"><h3><svg><use href="#i-link"/></svg>Links</h3><p>Der Text der Seite wird durchsuchbar.</p></li>
+          <li class="art reiter"><div class="blattbild" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><b>PDF</b></div><h3><svg><use href="#i-dok"/></svg>Dokumente</h3><p>PDF, Word, Text und Scans.</p></li>
+          <li class="art reiter" style="--r:#0B5D6B"><div class="listenbild" aria-hidden="true"><b>Wochenende</b><span class="ok">Kette wechseln</span><span class="ok">Kichererbsen kaufen</span><span>Buch einpacken</span></div><h3><svg><use href="#i-notiz"/></svg>Notizen</h3><p>Mit Überschriften und Abhaklisten.</p></li>
+          <li class="art reiter" style="--r:#7A5BA8"><div class="tagbild" aria-hidden="true"><small>Dezember</small><b>1</b><span>Versicherung prüfen</span></div><h3><svg><use href="#i-uhr"/></svg>Termine</h3><p>Erinnern und Ablaufen mit Datum.</p></li>
+        </ul>
       </div>
-    </div>
-  </section>
+      <div class="pfeile">
+        <button type="button" data-dreh="1" aria-label="Vorherige Art">‹</button>
+        <button type="button" data-dreh="-1" aria-label="Nächste Art">›</button>
+      </div>
+    </section>
 
-  <section class="hell abschnitt">
-    <div class="breite">
-      <h2>Alles passt hinein.</h2>
-      <dl class="arten">
-        <div><dt>Links</dt><dd>Der Text der Seite wird durchsuchbar.</dd></div>
-        <div><dt>Videos</dt><dd>YouTube, Instagram, TikTok, auf Wunsch mit Transkript.</dd></div>
-        <div><dt>Fotos</dt><dd>Text in Bildern und Screenshots wird erkannt.</dd></div>
-        <div><dt>Dokumente</dt><dd>PDF, Word, Text und Scans.</dd></div>
-        <div><dt>Notizen</dt><dd>Mit Überschriften und Abhaklisten.</dd></div>
-        <div><dt>Termine</dt><dd>Erinnern und Ablaufen mit Datum.</dd></div>
-      </dl>
-    </div>
-  </section>
+    <!-- Karteikasten -->
+    <section class="kasten">
+      <div class="breite abschnitt-kopf auf">
+        <h2>Kein Ordner. Keine Pflege.</h2>
+        <p>Die KI verschlagwortet und verknüpft, während du weitermachst.</p>
+      </div>
+      <div class="kasten-bild"><img data-tiefe="0.06" src="/assets/bilder/karteikasten.jpg" alt="Gläserne Karteikarten mit Reitern, hintereinander aufgestellt" width="1344" height="756" loading="lazy"></div>
+    </section>
 
-  <section class="getoent abschnitt" id="privat">
-    <div class="breite privat">
-      <h2>Deins bleibt in der EU.</h2>
-      <ul>
-        <li>Erinnerungen und Dateien liegen in Frankfurt.</li>
-        <li>Die KI arbeitet in der EU und trainiert nicht mit deinen Inhalten.</li>
-        <li>Für Video-Transkripte geht nur die öffentliche Adresse an einen Dienst in Berlin.</li>
-        <li>Du kannst alles exportieren, sichern und dein Konto samt Daten löschen.</li>
-      </ul>
-    </div>
-  </section>
+    <section class="privat" id="privat">
+      <svg class="bahnen" viewBox="0 0 1200 600" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+        <path d="M-20 420 180 300 360 380 560 180 760 260 940 90 1220 160"/>
+        <path d="M-20 140 220 210 420 80 640 330 860 420 1060 320 1220 440"/>
+        <path d="M180 300 220 210M560 180 640 330M940 90 1060 320M360 380 420 80"/>
+      </svg>
+      <div class="breite">
+        <h2 class="auf">Deins bleibt in der EU.</h2>
+        <ul>
+          <li class="auf"><h3>Frankfurt</h3><p>Erinnerungen und Dateien liegen in Frankfurt.</p></li>
+          <li class="auf"><h3>Kein Training</h3><p>Die KI arbeitet in der EU und trainiert nicht mit deinen Inhalten.</p></li>
+          <li class="auf"><h3>Videos</h3><p>Für Transkripte geht nur die öffentliche Adresse an einen Dienst in Berlin.</p></li>
+          <li class="auf"><h3>Deine Kontrolle</h3><p>Alles exportieren, sichern und dein Konto samt Daten löschen.</p></li>
+        </ul>
+      </div>
+    </section>
 
-  <section class="nacht schluss">
-    <div class="breite">
-      <img src="/assets/logo-gestapelt-hell-auf-dunkel.svg" alt="Smart Memory, remember everything" width="420" height="253">
-      <h2>Noch in Arbeit.</h2>
-      <p>Zum Anfangen ist eine kostenlose Stufe geplant.</p>
-    </div>
-  </section>
+    <section class="schluss">
+      <div class="breite auf">
+        <img src="/assets/logo-gestapelt-petrol.svg" alt="Smart Memory, remember everything" width="360" height="217" loading="lazy">
+        <h2>Noch in Arbeit.</h2>
+        <p>Zum Anfangen ist eine kostenlose Stufe geplant.</p>
+        <p class="knoepfe"><a class="knopf" href="/kontakt.html">Schreib uns</a></p>
+      </div>
+    </section>
+  </main>
 
-  <footer class="nacht fuss">
+  <footer class="fuss">
     <div class="breite fuss-zeile">
-      <span>© 2026 Smart Memory</span>
+      <span>© 2026 Smart Memory. Bilder mit KI erzeugt, App-Ansichten mit Beispielinhalten.</span>
       <nav aria-label="Rechtliches">
         <a href="/kontakt.html">Kontakt</a>
         <a href="/impressum.html">Impressum</a>
