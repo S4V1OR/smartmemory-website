@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self' 'unsafe-inline'; script-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SmartMemory – Dein zweites Gedächtnis</title>
+  <meta name="description" content="Links, Fotos, Videos und Notizen in Sekunden festhalten. Die KI sortiert, du findest es mit eigenen Worten wieder. In Entwicklung.">
+  <link rel="canonical" href="https://smartmemory.app/">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://smartmemory.app/">
+  <meta property="og:title" content="SmartMemory – Dein zweites Gedächtnis">
+  <meta property="og:description" content="Merken, ohne zu sortieren. Wiederfinden mit eigenen Worten.">
+  <meta property="og:locale" content="de_DE">
+  <meta property="og:image" content="https://smartmemory.app/assets/apple-touch-icon-180.png">
+  <meta name="theme-color" content="#F2F4F5" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0A1012" media="(prefers-color-scheme: dark)">
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="/assets/favicon-32.png" sizes="32x32">
+  <link rel="apple-touch-icon" href="/assets/apple-touch-icon-180.png">
+  <link rel="stylesheet" href="/styles.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#inhalt">Zum Inhalt</a>
+
+  <header class="kopf">
+    <div class="breite kopf-zeile">
+      <a class="marke" href="/">
+        <picture>
+          <source srcset="/assets/zeichen-hell-auf-dunkel.svg" media="(prefers-color-scheme: dark)">
+          <img src="/assets/zeichen-farbe.svg" alt="" width="34" height="31">
+        </picture>
+        <span>SmartMemory</span>
+      </a>
+      <nav aria-label="Seite">
+        <a href="#teilen">So geht's</a>
+        <a href="#privat">Deine Daten</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="inhalt">
+    <section class="breite auftakt">
+      <div class="auftakt-text">
+        <h1>Merken, ohne zu sortieren. Wiederfinden mit eigenen Worten.</h1>
+        <p class="vorspann">SmartMemory ist dein zweites Gedächtnis. Du schickst Links, Fotos, Videos und Gedanken hinein, die KI ordnet sie ein.</p>
+        <p class="stand">SmartMemory entsteht gerade und ist noch nicht verfügbar.</p>
+      </div>
+
+      <div class="kasten" id="kasten">
+        <p class="kasten-titel" id="kasten-titel">Probier es: Wonach suchst du?</p>
+        <div class="fragen" role="group" aria-labelledby="kasten-titel">
+          <button type="button" data-karte="rezept" aria-pressed="true">das Essen mit den Kichererbsen</button>
+          <button type="button" data-karte="vertrag" aria-pressed="false">wann läuft die Versicherung aus?</button>
+          <button type="button" data-karte="buch" aria-pressed="false">Buch, das Jana empfohlen hat</button>
+        </div>
+
+        <div class="stapel" aria-live="polite">
+          <article class="karte treffer" data-id="rezept" style="view-transition-name: rezept">
+            <h2>Ofengemüse mit Kichererbsen und Zitrone</h2>
+            <div class="karte-mehr">
+              <p>Video aus Instagram. 25 Minuten im Ofen bei 200 Grad, Dressing aus Tahin und Zitrone.</p>
+              <p class="schlagworte"><span class="sammlung">#Kochen</span> <span>#Ofen</span> <span>#vegetarisch</span></p>
+              <p class="datum">Reel, gespeichert am 3. September</p>
+            </div>
+          </article>
+          <article class="karte" data-id="vertrag" style="view-transition-name: vertrag">
+            <h2>Hausratversicherung, Vertragsunterlagen</h2>
+            <div class="karte-mehr">
+              <p>Gescannter Brief. Läuft am 31. März aus, Kündigung drei Monate vorher.</p>
+              <p class="schlagworte"><span class="sammlung">#Wohnung</span> <span>#Versicherung</span></p>
+              <p class="datum">Scan, Erinnerung am 1. Dezember</p>
+            </div>
+          </article>
+          <article class="karte" data-id="buch" style="view-transition-name: buch">
+            <h2>„Lies das mal“ – Buchtipp von Jana</h2>
+            <div class="karte-mehr">
+              <p>Screenshot eines Chats. Ein Roman über eine Leuchtturmwärterin, für den Urlaub.</p>
+              <p class="schlagworte"><span class="sammlung">#Bücher</span> <span>#Urlaub</span></p>
+              <p class="datum">Screenshot, gespeichert am 12. Juli</p>
+            </div>
+          </article>
+        </div>
+        <p class="hinweis">Beispieldaten</p>
+      </div>
+    </section>
+
+    <section class="band" id="teilen">
+      <div class="breite">
+        <h2>Ein Fingertipp im Teilen-Menü genügt</h2>
+        <p class="band-vorspann">Du bist in Instagram, Safari, den Fotos oder einem Chat. Teilen, SmartMemory, fertig. Den Rest erledigt die Aufbereitung im Hintergrund.</p>
+        <div class="wandel">
+          <figure>
+            <div class="zettel roh">
+              <p class="adresse">https://www.youtube.com/watch?v=…</p>
+              <p>Notiz: <em>fürs Wochenende</em></p>
+            </div>
+            <figcaption>Das speicherst du.</figcaption>
+          </figure>
+          <span class="pfeil" aria-hidden="true">
+            <svg viewBox="0 0 48 24" width="48" height="24"><path d="M2 12h42M34 3l10 9-10 9" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </span>
+          <figure>
+            <div class="zettel fertig">
+              <h3>Fahrrad-Kette wechseln in zehn Minuten</h3>
+              <p>Anleitung mit Kettennieter. Vorher die Länge an der alten Kette abzählen.</p>
+              <p class="schlagworte"><span class="sammlung">#Fahrrad</span> <span>#Reparatur</span></p>
+            </div>
+            <figcaption>Das findest du später: Titel, Zusammenfassung, Schlagwörter, Sammlung.</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="breite abschnitt zwei">
+      <div>
+        <h2>Frag deine eigenen Notizen</h2>
+        <p>Die Suche versteht, was du meinst, auch wenn das Wort nirgends steht. Auf eine Frage bekommst du eine Antwort mit den Erinnerungen, aus denen sie stammt. So kannst du sie nachprüfen.</p>
+      </div>
+      <div class="gespraech">
+        <p class="frage">Was wollte ich am Fahrrad noch machen?</p>
+        <div class="antwort">
+          <p>Die Kette wechseln. Du hast dir dazu am 14. Oktober eine Anleitung gespeichert, mit dem Hinweis „fürs Wochenende“.</p>
+          <p class="quelle">Quelle: Fahrrad-Kette wechseln in zehn Minuten</p>
+        </div>
+        <p class="hinweis">Beispieldaten</p>
+      </div>
+    </section>
+
+    <section class="breite abschnitt">
+      <h2>Alles, was du dir merken willst</h2>
+      <dl class="arten">
+        <div><dt>Links und Webseiten</dt><dd>Der Text der Seite wird gelesen und durchsuchbar.</dd></div>
+        <div><dt>YouTube, Instagram, TikTok</dt><dd>Auf Wunsch mit Transkript, damit auch Gesprochenes auffindbar ist.</dd></div>
+        <div><dt>Fotos und Screenshots</dt><dd>Text im Bild wird erkannt, Aufnahmedatum und Ort bleiben auf Wunsch erhalten.</dd></div>
+        <div><dt>Dokumente und Scans</dt><dd>PDF, Word und Text. Papier scannst du direkt mit der Kamera.</dd></div>
+        <div><dt>Gedanken und Listen</dt><dd>Notizen mit Überschriften, Abhaklisten und Links.</dd></div>
+        <div><dt>Termine</dt><dd>„Erinnern am …“ und „Läuft ab am …“ für alles, was nicht liegen bleiben darf.</dd></div>
+      </dl>
+    </section>
+
+    <section class="breite abschnitt zwei" id="privat">
+      <div>
+        <h2>Persönliches bleibt in der EU</h2>
+        <p>Ein Gedächtnis ist nur etwas wert, wenn du ihm vertrauen kannst.</p>
+      </div>
+      <ul class="zusagen">
+        <li>Deine Erinnerungen und Dateien liegen in Frankfurt.</li>
+        <li>Die KI, die deine Inhalte liest, arbeitet in der EU. Mit deinen Inhalten wird kein Modell trainiert.</li>
+        <li>Bei Videos geht für das Transkript nur die öffentliche Adresse an einen Dienst in Berlin.</li>
+        <li>Du kannst alles als Datei exportieren, sichern und dein Konto samt Daten löschen.</li>
+      </ul>
+    </section>
+
+    <section class="schluss">
+      <div class="breite">
+        <img src="/assets/zeichen-weiss.svg" alt="" width="72" height="66">
+        <h2>Noch wird daran gebaut</h2>
+        <p>Zum Anfangen ist eine kostenlose Stufe geplant. Einen Starttermin gibt es noch nicht.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="fuss">
+    <div class="breite fuss-zeile">
+      <span>© 2026 SmartMemory</span>
+      <nav aria-label="Rechtliches">
+        <a href="/impressum.html">Impressum</a>
+        <a href="/datenschutz.html">Datenschutz</a>
+      </nav>
+    </div>
+  </footer>
+</body>
+</html>
