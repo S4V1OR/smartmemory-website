@@ -1,0 +1,12 @@
+{
+  "applinks": {
+    "details": [
+      {
+        "appIDs": ["DDXZB5K77U.de.smartmemory.app"],
+        "components": [
+          { "/": "/anmelden", "comment": "Anmelde-Link aus der E-Mail" }
+        ]
+      }
+    ]
+  }
+}
