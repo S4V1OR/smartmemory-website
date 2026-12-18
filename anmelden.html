@@ -10,6 +10,19 @@
   <meta name="color-scheme" content="light">
   <link rel="icon" href="/assets/favicon-petrol.svg" type="image/svg+xml">
   <link rel="stylesheet" href="/styles.css">
+  <script>
+    // iPhone/iPad: Der Link öffnet die App (Universal Link); kommt er hier an, ist die App nicht dort.
+    // Alle anderen Geräte (Computer, Android) melden in der Web-App an.
+    (function () {
+      var p = new URLSearchParams(location.search);
+      var hash = p.get('token_hash');
+      var type = p.get('type');
+      if (!hash || !/^(email|magiclink|signup)$/.test(type || '')) return;
+      var ios = /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+      if (ios) return;
+      location.replace('https://my.smartmemory.app/anmelden?token_hash=' + encodeURIComponent(hash) + '&type=' + encodeURIComponent(type));
+    })();
+  </script>
 </head>
 <body>
   <header class="kopf">
@@ -24,7 +37,8 @@
   <main class="breite text">
     <h1>Anmelden in der App</h1>
     <p>Dieser Link ist für die SmartMemory-App gedacht. Öffne die E-Mail auf dem iPhone, auf dem SmartMemory installiert ist, und tippe den Knopf dort an.</p>
-    <p>Du bist am Computer oder die App öffnet sich nicht? Gib in der App den Code aus derselben E-Mail ein. Der Link und der Code gelten eine Stunde und nur einmal.</p>
+    <p>Am Computer wirst du automatisch zur Web-App geleitet. Öffnet sich die App auf dem iPhone nicht, gib dort den Code aus derselben E-Mail ein. Der Link und der Code gelten eine Stunde und nur einmal.</p>
+    <p><a href="https://my.smartmemory.app/">Zur Web-App</a></p>
     <p><a href="/">Zur Startseite</a></p>
   </main>
   <footer class="fuss">
