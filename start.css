@@ -333,3 +333,8 @@ a { color: var(--petrol); text-underline-offset: .22em; }
   .schwebe { transform: translateZ(var(--z)); }
   .js .auf { opacity: 1; transform: none; }
 }
+
+/* Supadata-Badge in der Fußzeile */
+.badge-fuss { display: flex; justify-content: center; margin: .75rem auto 0; }
+.badge-fuss a { min-height: 0; }
+.badge-fuss img { display: block; width: 174px; height: auto; }
