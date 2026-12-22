@@ -24,8 +24,9 @@
     .fluss path { fill: none; stroke: var(--petrol); stroke-width: 1.6; }
     .stapel { padding-left: 1.2rem; }
     .stapel li { margin-block: .35rem; }
-    .badge { display: inline-block; margin-top: .5rem; }
-    .badge img { display: block; }
+    .badge-fuss { display: flex; justify-content: center; margin: 0 auto .75rem; }
+    .badge-fuss a { min-height: 0; }
+    .badge-fuss img { display: block; }
   </style>
 </head>
 <body>
@@ -88,12 +89,12 @@
       <li><strong>Model router:</strong> every AI call goes through one router that picks the provider by the source of the content, logs the cost per user and enforces limits.</li>
     </ul>
 
-    <p class="badge">
-      <a href="https://supadata.ai/r/V1CXZCC4" rel="sponsored" target="_blank"><img src="/assets/supadata/powered-by-supadata-light.svg" alt="Powered by Supadata" width="232" height="54"></a>
-    </p>
   </main>
 
   <footer class="fuss">
+    <p class="breite badge-fuss">
+      <a href="https://supadata.ai/r/V1CXZCC4" rel="sponsored" target="_blank"><img src="/assets/supadata/powered-by-supadata-light.svg" alt="Powered by Supadata" width="232" height="54"></a>
+    </p>
     <nav class="breite" aria-label="Legal">
       <a href="/kontakt.html">Kontakt</a>
       <a href="/impressum.html">Impressum</a>
