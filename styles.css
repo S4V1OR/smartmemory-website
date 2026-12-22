@@ -55,3 +55,8 @@ a { color: var(--petrol); text-underline-offset: .22em; overflow-wrap: anywhere;
 .hinweis { font-size: .9375rem; color: var(--text-2); }
 .meldung { margin-top: .5rem; font-weight: 500; }
 .honig { position: absolute; left: -999rem; }
+
+/* Supadata-Badge in der Fußzeile */
+.badge-fuss { display: flex; justify-content: center; margin: .75rem auto 0; }
+.badge-fuss a { min-height: 0; }
+.badge-fuss img { display: block; width: 174px; height: auto; }
