@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self' 'unsafe-inline'; img-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Technology – SmartMemory</title>
+  <meta name="description" content="How SmartMemory is built: Expo app, Supabase in Frankfurt, AI in EU data centres, video transcripts from Supadata.">
+  <meta name="robots" content="noindex">
+  <link rel="canonical" href="https://smartmemory.app/technology/">
+  <meta name="theme-color" content="#F2F4F5">
+  <meta name="color-scheme" content="light">
+  <link rel="icon" href="/assets/favicon-petrol.svg" type="image/svg+xml">
+  <link rel="icon" href="/assets/favicon-petrol-32.png" sizes="32x32">
+  <link rel="stylesheet" href="/styles.css">
+  <style>
+    .text h2 { margin-top: 2.25rem; }
+    .fluss { display: block; width: 100%; height: auto; margin-block: 1.5rem; }
+    .fluss text { font-family: "Poppins", system-ui, sans-serif; font-size: 13px; fill: var(--text); }
+    .fluss .klein { font-size: 11px; fill: var(--text-2); }
+    .fluss rect { fill: var(--grund); stroke: var(--linie); }
+    .fluss .betont { fill: #FFF4EC; stroke: #FF6600; }
+    .fluss path { fill: none; stroke: var(--petrol); stroke-width: 1.6; }
+    .stapel { padding-left: 1.2rem; }
+    .stapel li { margin-block: .35rem; }
+    .badge { display: inline-block; margin-top: .5rem; }
+    .badge img { display: block; }
+  </style>
+</head>
+<body>
+  <header class="kopf">
+    <div class="breite kopf-zeile">
+      <a class="marke" href="/" aria-label="Smart Memory, home">
+        <img src="/assets/zeichen-petrol.svg" alt="" width="40" height="36">
+        <img class="marke-name" src="/assets/name-petrol.svg" alt="" width="171" height="16">
+      </a>
+      <nav aria-label="Page"><a href="/">Home</a></nav>
+    </div>
+  </header>
+
+  <main class="breite text" id="inhalt">
+    <h1>How SmartMemory is built</h1>
+    <p>SmartMemory is a personal second brain. You share a note, photo, voice memo, link or video from any app, and AI turns it into a memory with a title, summary, tags and a place in your timeline. Later you search by meaning or simply ask a question. The app is live at <a href="https://smartmemory.app/">smartmemory.app</a>.</p>
+
+    <h2>Video memories with Supadata</h2>
+    <p>Most things people save are short videos: a recipe reel, a travel tip on TikTok, a YouTube talk. Without the spoken words, the AI only sees a title. <a href="https://supadata.ai/r/V1CXZCC4" rel="sponsored" target="_blank">Supadata</a> closes that gap: when a public YouTube, Instagram or TikTok link is shared, our server asks Supadata for the transcript (native captions first, generated ones for reels without captions) and the video's title, description and length. The transcript then becomes a summary you can search and ask questions about.</p>
+    <p>Only the public video URL goes to Supadata, never the user's note, account or any personal content. Requests are throttled, counted per user and capped per month, so one long video cannot use up the shared quota.</p>
+
+    <svg class="fluss" viewBox="0 0 720 300" role="img" aria-labelledby="fluss-titel">
+      <title id="fluss-titel">Data flow: the app sends a memory to Supabase in Frankfurt; a worker sends public video URLs to Supadata and personal content to AI models in EU data centres; results are stored back in Supabase.</title>
+      <rect x="10" y="40" width="150" height="64" rx="12"/>
+      <text x="85" y="68" text-anchor="middle">App</text>
+      <text class="klein" x="85" y="86" text-anchor="middle">iOS · web (Expo)</text>
+
+      <rect x="250" y="20" width="220" height="104" rx="12"/>
+      <text x="360" y="48" text-anchor="middle">Supabase, Frankfurt</text>
+      <text class="klein" x="360" y="68" text-anchor="middle">Postgres + pgvector, Auth, Storage</text>
+      <text class="klein" x="360" y="84" text-anchor="middle">row-level security per user</text>
+      <text class="klein" x="360" y="100" text-anchor="middle">job queue + Edge Functions</text>
+
+      <rect x="250" y="180" width="220" height="80" rx="12"/>
+      <text x="360" y="208" text-anchor="middle">Model router</text>
+      <text class="klein" x="360" y="226" text-anchor="middle">rule by source, cost per user</text>
+      <text class="klein" x="360" y="242" text-anchor="middle">monthly limits</text>
+
+      <rect class="betont" x="555" y="150" width="155" height="64" rx="12"/>
+      <text x="632" y="178" text-anchor="middle">Supadata</text>
+      <text class="klein" x="632" y="196" text-anchor="middle">public video URL only</text>
+
+      <rect x="555" y="228" width="155" height="64" rx="12"/>
+      <text x="632" y="256" text-anchor="middle">Amazon Bedrock</text>
+      <text class="klein" x="632" y="274" text-anchor="middle">EU data centres</text>
+
+      <path d="M160 72H250"/>
+      <path d="M360 124V180"/>
+      <path d="M470 205C510 205 520 182 555 182"/>
+      <path d="M470 235C510 235 520 260 555 260"/>
+    </svg>
+
+    <h2>The stack</h2>
+    <ul class="stapel">
+      <li><strong>App:</strong> Expo and Expo Router, one codebase for the iPhone app and the web app, with a share extension to capture from any app and an offline outbox.</li>
+      <li><strong>Data:</strong> Supabase in Frankfurt (Postgres with pgvector, Auth, Storage). Every table carries a user id and row-level security.</li>
+      <li><strong>Processing:</strong> a job queue with fair scheduling between users, run by Supabase Edge Functions.</li>
+      <li><strong>AI for personal content:</strong> Amazon Bedrock in EU data centres without training on user data (Amazon Nova 2 Lite for summaries, Titan Text Embeddings V2 in Frankfurt for search by meaning).</li>
+      <li><strong>Public videos:</strong> Supadata (Berlin) for transcripts and metadata.</li>
+      <li><strong>Model router:</strong> every AI call goes through one router that picks the provider by the source of the content, logs the cost per user and enforces limits.</li>
+    </ul>
+
+    <p class="badge">
+      <a href="https://supadata.ai/r/V1CXZCC4" rel="sponsored" target="_blank"><img src="/assets/supadata/powered-by-supadata-light.svg" alt="Powered by Supadata" width="232" height="54"></a>
+    </p>
+  </main>
+
+  <footer class="fuss">
+    <nav class="breite" aria-label="Legal">
+      <a href="/kontakt.html">Kontakt</a>
+      <a href="/impressum.html">Impressum</a>
+      <a href="/datenschutz.html">Datenschutz</a>
+    </nav>
+  </footer>
+</body>
+</html>
