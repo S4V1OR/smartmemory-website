@@ -292,8 +292,21 @@ a { color: var(--petrol); text-underline-offset: .22em; }
 .fuss { padding-block: 1.5rem 2rem; border-top: 1px solid var(--linie); font-size: .875rem; color: var(--text-2); }
 
 /* Apps: Text und Store-Knöpfe links, Browser und Handy rechts */
-.apps-hinweis { margin-top: 1.25rem; font-size: .9375rem; }
-.apps-hinweis a { display: inline-flex; align-items: center; min-height: 44px; }
+/* Beide Knöpfe zusammen genau so breit wie die Karte darunter */
+.held-aktionen { display: inline-grid; max-width: 100%; }
+.held-aktionen .knoepfe { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.held-aktionen .knopf { justify-content: center; padding-inline: .5rem; }
+.apps-hinweis { display: inline-flex; align-items: center; gap: .9rem; margin-top: 1rem; padding: .6rem .8rem .6rem .6rem; border-radius: 18px; background: rgb(255 255 255 / .82); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); border: 1px solid #fff; box-shadow: 0 30px 50px -28px rgb(11 93 107 / .55), 0 2px 8px rgb(15 26 29 / .07); color: var(--text); text-decoration: none; transition: transform .25s var(--schwung), box-shadow .25s var(--schwung); }
+.apps-hinweis:hover { transform: translateY(-2px); box-shadow: 0 34px 54px -26px rgb(11 93 107 / .7), 0 2px 8px rgb(15 26 29 / .07); }
+.apps-hinweis:focus-visible { border-radius: 18px; }
+.apps-kachel { display: grid; place-items: center; flex: none; width: 3rem; height: 3rem; border-radius: 13px; background: linear-gradient(145deg, #FFFFFF, #CDEFF4); box-shadow: 0 8px 18px -10px rgb(11 93 107 / .7), inset 0 0 0 1px rgb(11 93 107 / .08); }
+.apps-kachel img { display: block; }
+.apps-worte b, .apps-worte small { display: block; line-height: 1.35; }
+.apps-worte b { font-size: 1rem; font-weight: 600; }
+.apps-worte small { font-size: .875rem; color: var(--text-2); }
+.apps-pfeil { flex: none; width: 2.25rem; height: 2.25rem; margin-left: .6rem; padding: .5rem; border-radius: 50%; background: var(--petrol); fill: none; stroke: #fff; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+@media (max-width: 40rem) { .apps-hinweis { gap: .75rem; } .apps-worte small { font-size: .8125rem; } .apps-pfeil { margin-left: 0; } }
+@media (max-width: 22rem) { .apps-worte b { font-size: .875rem; white-space: nowrap; } }
 .geraete { position: relative; padding-block: clamp(5rem, 10vw, 8.5rem) clamp(2rem, 4vw, 3rem); scroll-margin-top: 3rem; z-index: 1; background: radial-gradient(42% 48% at 76% 50%, #DDEEF1, transparent); }
 .geraete-raster { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, .95fr); align-items: center; gap: 4rem; }
 .geraete-text { margin-top: 1.25rem; max-width: 30rem; font-size: 1.125rem; color: var(--text-2); }
