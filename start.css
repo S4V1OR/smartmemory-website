@@ -295,7 +295,7 @@ a { color: var(--petrol); text-underline-offset: .22em; }
 /* Beide Knöpfe zusammen genau so breit wie die Karte darunter */
 .held-aktionen { display: inline-grid; max-width: 100%; }
 .held-aktionen .knoepfe { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
-.held-aktionen .knopf { justify-content: center; padding-inline: .5rem; }
+.held-aktionen .knopf { justify-content: center; padding-inline: .25rem; text-align: center; }
 .apps-hinweis { display: inline-flex; align-items: center; gap: .9rem; margin-top: 1rem; padding: .6rem .8rem .6rem .6rem; border-radius: 18px; background: rgb(255 255 255 / .82); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); border: 1px solid #fff; box-shadow: 0 30px 50px -28px rgb(11 93 107 / .55), 0 2px 8px rgb(15 26 29 / .07); color: var(--text); text-decoration: none; transition: transform .25s var(--schwung), box-shadow .25s var(--schwung); }
 .apps-hinweis:hover { transform: translateY(-2px); box-shadow: 0 34px 54px -26px rgb(11 93 107 / .7), 0 2px 8px rgb(15 26 29 / .07); }
 .apps-hinweis:focus-visible { border-radius: 18px; }
