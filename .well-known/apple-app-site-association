@@ -4,7 +4,8 @@
       {
         "appIDs": ["DDXZB5K77U.de.smartmemory.app"],
         "components": [
-          { "/": "/anmelden", "comment": "Anmelde-Link aus der E-Mail" }
+          { "/": "/anmelden", "comment": "Anmelde-Link aus der E-Mail" },
+          { "/": "/einladen", "comment": "Einladung zu einem geteilten Tag" }
         ]
       }
     ]

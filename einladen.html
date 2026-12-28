@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Einladung – SmartMemory</title>
+  <meta name="robots" content="noindex">
+  <meta name="referrer" content="no-referrer">
+  <meta name="theme-color" content="#F2F4F5">
+  <meta name="color-scheme" content="light">
+  <link rel="icon" href="/assets/favicon-petrol.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/styles.css">
+  <script>
+    // Der Code steht hinter dem #. Er wird nur in die beiden Knöpfe übernommen und geht an keinen Server.
+    document.addEventListener('DOMContentLoaded', function () {
+      var code = location.hash.slice(1);
+      if (!/^[A-Za-z0-9_-]{20,64}$/.test(code)) {
+        document.getElementById('ungueltig').hidden = false;
+        return;
+      }
+      document.getElementById('app').href = 'smartmemory://einladen#' + code;
+      document.getElementById('web').href = 'https://my.smartmemory.app/einladen#' + code;
+      document.getElementById('einladung').hidden = false;
+      history.replaceState(null, '', location.pathname); // bleibt nicht im Verlauf stehen
+    });
+  </script>
+</head>
+<body>
+  <header class="kopf">
+    <div class="breite kopf-zeile">
+      <a class="marke" href="/" aria-label="Smart Memory, zur Startseite">
+        <img src="/assets/zeichen-petrol.svg" alt="" width="40" height="36">
+        <img class="marke-name" src="/assets/name-petrol.svg" alt="" width="171" height="16">
+      </a>
+      <nav aria-label="Seite"><a href="/">Startseite</a></nav>
+    </div>
+  </header>
+  <main class="breite text">
+    <h1>Du bist eingeladen</h1>
+    <div id="einladung" hidden>
+      <p>Jemand möchte bei SmartMemory Einträge zu einem gemeinsamen Tag mit dir teilen. Wer dich einlädt und um welchen Tag es geht, siehst du nach dem Anmelden.</p>
+      <p><a id="app" href="/">In der App öffnen</a></p>
+      <p><a id="web" href="https://my.smartmemory.app/">In der Web-App öffnen</a></p>
+      <p>Du hast noch kein Konto? Dann brauchst du vorerst die iPhone-App. Lege dort dein Konto an und öffne den Link aus der Einladung danach noch einmal.</p>
+      <p>Der Link gilt sieben Tage und nur für eine Person. Gib ihn nicht weiter.</p>
+    </div>
+    <p id="ungueltig" hidden>In dieser Adresse steckt keine gültige Einladung. Öffne den Link aus der Nachricht noch einmal ganz oder bitte um eine neue Einladung.</p>
+    <noscript><p>Bitte schalte JavaScript ein, damit die Einladung geöffnet werden kann.</p></noscript>
+    <p><a href="/">Zur Startseite</a></p>
+  </main>
+  <footer class="fuss">
+    <nav class="breite" aria-label="Rechtliches">
+      <a href="/kontakt.html">Kontakt</a>
+      <a href="/impressum.html">Impressum</a>
+      <a href="/datenschutz.html">Datenschutz</a>
+    </nav>
+    <p class="breite badge-fuss">
+      <a href="https://supadata.ai/r/V1CXZCC4" rel="sponsored" target="_blank"><img src="/assets/supadata/powered-by-supadata-light.svg" alt="Powered by Supadata" width="232" height="54"></a>
+    </p>
+  </footer>
+</body>
+</html>
