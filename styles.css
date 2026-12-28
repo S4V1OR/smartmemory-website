@@ -60,3 +60,24 @@ a { color: var(--petrol); text-underline-offset: .22em; overflow-wrap: anywhere;
 .badge-fuss { display: flex; justify-content: center; margin: .75rem auto 0; }
 .badge-fuss a { min-height: 0; }
 .badge-fuss img { display: block; width: 174px; height: auto; }
+
+/* Impressum: Karte mit Logo auf hellem Grund, daneben die Angaben */
+.impressum { position: relative; flex: none; margin-top: clamp(1rem, 4vh, 3rem); margin-bottom: 4rem; display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); background: var(--blatt); border-radius: 20px; box-shadow: 0 0 0 1px var(--linie), 0 50px 80px -50px rgb(11 93 107 / .6); }
+.impressum::before { content: ""; position: absolute; z-index: 1; top: 0; left: clamp(1.5rem, 5vw, 3.5rem); width: 36px; height: 6px; border-radius: 0 0 5px 5px; background: var(--kupfer); }
+.impressum-marke { display: grid; place-items: center; padding: 3.5rem 2rem; border-radius: 20px 0 0 20px; background: linear-gradient(160deg, #F4FAFB, #DDEEF1); }
+.impressum-marke img { display: block; width: min(100%, 18.5rem); height: auto; }
+.impressum-angaben { padding: clamp(2rem, 5vw, 3.75rem) clamp(1.5rem, 5vw, 3.75rem); }
+.impressum h2 { margin-top: 2.25rem; font-size: .9375rem; font-weight: 500; letter-spacing: 0; color: var(--text-2); }
+.impressum address { margin-top: .5rem; font-style: normal; }
+.wege { list-style: none; margin: .5rem 0 0; padding: 0; }
+.wege li + li { border-top: 1px solid var(--linie); }
+.wege a { display: flex; align-items: center; gap: 1rem; padding: .875rem 0; color: var(--text); font-weight: 500; line-height: 1.4; text-decoration: none; }
+.wege a:hover span { color: var(--petrol); text-decoration: underline; }
+.wege svg { flex: none; width: 1.5rem; height: 1.5rem; fill: none; stroke: var(--petrol); stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+.wege small { display: block; font-size: .875rem; font-weight: 400; color: var(--text-2); }
+@media (max-width: 22rem) { .wege a { gap: .625rem; font-size: .9375rem; } }
+@media (max-width: 46rem) {
+  .impressum { grid-template-columns: minmax(0, 1fr); margin-bottom: 3rem; }
+  .impressum-marke { padding: 3rem 2rem 2.75rem; border-radius: 20px 20px 0 0; }
+  .impressum-marke img { width: min(72%, 15rem); }
+}
