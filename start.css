@@ -293,7 +293,7 @@ a { color: var(--petrol); text-underline-offset: .22em; }
 
 /* Apps: Text und Store-Knöpfe links, Browser und Handy rechts */
 /* Beide Knöpfe zusammen genau so breit wie die Karte darunter */
-.held-aktionen { display: grid; width: min(100%, 22.25rem); }
+.held-aktionen { display: grid; grid-template-columns: minmax(0, 1fr); width: min(100%, 22.25rem); }
 .held-aktionen .knoepfe { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .held-aktionen .knopf { justify-content: center; padding-inline: .25rem; text-align: center; }
 .apps-hinweis { display: flex; align-items: center; gap: .9rem; margin-top: 1rem; padding: .6rem .8rem .6rem .6rem; border-radius: 18px; background: rgb(255 255 255 / .82); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); border: 1px solid #fff; box-shadow: 0 30px 50px -28px rgb(11 93 107 / .55), 0 2px 8px rgb(15 26 29 / .07); color: var(--text); text-decoration: none; transition: transform .25s var(--schwung), box-shadow .25s var(--schwung); }
@@ -303,7 +303,8 @@ a { color: var(--petrol); text-underline-offset: .22em; }
 .apps-kachel img { display: block; }
 .apps-hinweis b { font-size: 1.0625rem; font-weight: 600; line-height: 1.35; }
 .apps-pfeil { flex: none; width: 2.25rem; height: 2.25rem; margin-left: auto; padding: .5rem; border-radius: 50%; background: var(--petrol); fill: none; stroke: #fff; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
-@media (max-width: 22rem) { .apps-hinweis { gap: .75rem; } .apps-hinweis b { font-size: .875rem; white-space: nowrap; } }
+@media (max-width: 24rem) { .apps-hinweis { gap: .6rem; } .apps-hinweis b { font-size: 1rem; } }
+@media (max-width: 22rem) { .apps-hinweis b { font-size: .875rem; white-space: nowrap; } }
 .geraete { position: relative; padding-block: clamp(5rem, 10vw, 8.5rem) clamp(2rem, 4vw, 3rem); scroll-margin-top: 3rem; z-index: 1; background: radial-gradient(42% 48% at 76% 50%, #DDEEF1, transparent); }
 .geraete-raster { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, .95fr); align-items: center; gap: 4rem; }
 .geraete-text { margin-top: 1.25rem; max-width: 30rem; font-size: 1.125rem; color: var(--text-2); }
