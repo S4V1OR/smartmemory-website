@@ -19,8 +19,14 @@
       var type = p.get('type');
       if (!hash || !/^(email|magiclink|signup)$/.test(type || '')) return;
       var ios = /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
-      if (ios) return;
-      location.replace('https://my.smartmemory.app/anmelden?token_hash=' + encodeURIComponent(hash) + '&type=' + encodeURIComponent(type));
+      var web = 'https://my.smartmemory.app/anmelden?token_hash=' + encodeURIComponent(hash) + '&type=' + encodeURIComponent(type);
+      if (!ios) return location.replace(web);
+      // Ohne App auf dem iPhone: Der Knopf meldet mit demselben Link in der Web-App an.
+      document.addEventListener('DOMContentLoaded', function () {
+        var link = document.getElementById('web-app');
+        link.href = web;
+        link.textContent = 'In der Web-App anmelden';
+      });
     })();
   </script>
 </head>
@@ -36,9 +42,9 @@
   </header>
   <main class="breite text">
     <h1>Anmelden in der App</h1>
-    <p>Dieser Link ist für die SmartMemory-App gedacht. Öffne die E-Mail auf dem iPhone, auf dem SmartMemory installiert ist, und tippe den Knopf dort an.</p>
+    <p>Hast du die SmartMemory-App, öffne die E-Mail auf dem iPhone, auf dem sie installiert ist, und tippe den Knopf dort an. Ohne App meldest du dich unten in der Web-App an.</p>
     <p>Am Computer wirst du automatisch zur Web-App geleitet. Öffnet sich die App auf dem iPhone nicht, gib dort den Code aus derselben E-Mail ein. Der Link und der Code gelten eine Stunde und nur einmal.</p>
-    <p><a href="https://my.smartmemory.app/">Zur Web-App</a></p>
+    <p><a id="web-app" href="https://my.smartmemory.app/">Zur Web-App</a></p>
     <p><a href="/">Zur Startseite</a></p>
   </main>
   <footer class="fuss">
