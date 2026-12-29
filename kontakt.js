@@ -1,5 +1,5 @@
 // Kontaktformular: schickt die Eingaben an die Funktion "contact" (Supabase, Frankfurt).
-const ZIEL = 'https://afqlraopvkysqmqzioyv.supabase.co/functions/v1/contact';
+const ZIEL = 'https://inmvuzxmdzbfaafivtli.supabase.co/functions/v1/contact';
 const FEHLER = {
   400: 'Bitte prüfe deine E-Mail-Adresse und schreib mindestens zehn Zeichen.',
   429: 'Gerade kamen zu viele Nachrichten an. Versuch es später oder schreib an contact@smartmemory.app.',
